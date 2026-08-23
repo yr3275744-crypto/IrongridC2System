@@ -18,5 +18,6 @@ namespace Consumer.Models
         [StringLength(255, ErrorMessage = "Invalid Sector length. " +
             "its shod be less then 255 nots")]
         public string Sector { get; set; } = string.Empty;
+        public IEnumerable<Asset> Assets { get; set; } = new List<Asset>();
     }
 }

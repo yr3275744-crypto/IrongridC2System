@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Consumer.Services
 {
-    public class orchestrator
+    public class Orchestrator
     {
     }
 }

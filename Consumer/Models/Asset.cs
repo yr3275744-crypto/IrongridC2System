@@ -17,5 +17,7 @@ namespace Consumer.Models
 
         [StringLength(255)]
         public string AssetType { get; set; } = string.Empty;
+        public Unit Unit { get; set; } = null!;
+        public AssetLiveStatus? AssetLiveStatus { get; set; }
     }
 }

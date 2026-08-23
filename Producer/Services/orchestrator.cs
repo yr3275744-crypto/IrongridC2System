@@ -35,7 +35,7 @@ namespace Producer.Services
                     await IronGridProducer.SendUav(asset);
                     Console.WriteLine("UAV send");
                 }
-                if (asset.AssetType == "PerimeterSensor")
+                else if (asset.AssetType == "PerimeterSensor")
                 {
                     await IronGridProducer.SendPerimeterSensor(asset);
                     Console.WriteLine("PerimeterSensor send");

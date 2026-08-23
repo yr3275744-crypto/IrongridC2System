@@ -9,6 +9,7 @@ namespace Consumer.Models
 {
     public class Asset
     {
+        [Key]
         public int Id { get; set; }
         public int UnitId { get; set; }
 

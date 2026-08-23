@@ -12,14 +12,14 @@ namespace Consumer.Services
 {
     public class LoadToDbService
     {
-        private AppDbContext _dbContext;
+        public AppDbContext DbContext { get; set; }
         public LoadToDbService(AppDbContext dbContext)
         {
-            _dbContext = dbContext;
+            DbContext = dbContext;
         }
         public async Task<Asset?> GetAssetByIdAsync(int id)
         {
-            Asset? exist = await _dbContext.Assets
+            Asset? exist = await DbContext.Assets
                 .Where(a => a.Id == id)
                 .FirstOrDefaultAsync();
             return exist;
@@ -27,7 +27,7 @@ namespace Consumer.Services
         }
         public async Task<AssetLiveStatus?> GetAssetLiveStatusById(int id)
         {
-            AssetLiveStatus? assetLiveStatus = await _dbContext.AssetLiveStatuses
+            AssetLiveStatus? assetLiveStatus = await DbContext.AssetLiveStatuses
                 .Where(a => a.AssetId == id)
                 .FirstOrDefaultAsync();
             return assetLiveStatus;
@@ -80,14 +80,14 @@ namespace Consumer.Services
             if (assetExist == null)
             {
                 Console.WriteLine("Asset id not found");
-                return true;
+                return false;
             }
             string processedStatus = "Warning";
             bool isVerified = ValidateUAV(assetReding, out processedStatus);
             AssetLiveStatus? statusExist = await GetAssetLiveStatusById(assetReding.assetId);
             if (statusExist == null)
             {
-                _dbContext.AssetLiveStatuses.Add(new AssetLiveStatus
+                DbContext.AssetLiveStatuses.Add(new AssetLiveStatus
                 {
                     ProcessedStatus = processedStatus,
                     IsVerified = isVerified,
@@ -97,7 +97,7 @@ namespace Consumer.Services
                     RawValue = assetReding.rawValue,
                     Asset = assetExist
                 });
-                await _dbContext.SaveChangesAsync();
+                await DbContext.SaveChangesAsync();
                 return true;
             }
 
@@ -108,7 +108,7 @@ namespace Consumer.Services
             statusExist.LastUpdate = DateTime.Now;
             statusExist.RawValue = assetReding.rawValue;
             statusExist.Asset = assetExist;
-            await _dbContext.SaveChangesAsync();
+            await DbContext.SaveChangesAsync();
             return true;
         }
         public async Task<bool> AddPerimeterSensorToDb(AssetReding assetReding)
@@ -117,14 +117,14 @@ namespace Consumer.Services
             if (assetExist == null)
             {
                 Console.WriteLine("Asset id not found");
-                return true;
+                return false;
             }
             string processedStatus = "Warning";
             bool isVerified = ValidatePerimeterSensor(assetReding, out processedStatus);
             AssetLiveStatus? statusExist = await GetAssetLiveStatusById(assetReding.assetId);
             if (statusExist == null)
             {
-                _dbContext.AssetLiveStatuses.Add(new AssetLiveStatus
+                DbContext.AssetLiveStatuses.Add(new AssetLiveStatus
                 {
                     ProcessedStatus = processedStatus,
                     IsVerified = isVerified,
@@ -134,7 +134,7 @@ namespace Consumer.Services
                     RawValue = assetReding.rawValue,
                     Asset = assetExist
                 });
-                await _dbContext.SaveChangesAsync();
+                await DbContext.SaveChangesAsync();
                 return true;
             }
 
@@ -145,7 +145,7 @@ namespace Consumer.Services
             statusExist.LastUpdate = DateTime.Now;
             statusExist.RawValue = assetReding.rawValue;
             statusExist.Asset = assetExist;
-            await _dbContext.SaveChangesAsync();
+            await DbContext.SaveChangesAsync();
             return true;
         }
     }

@@ -9,6 +9,7 @@ namespace Consumer.Models
 {
     public class Unit
     {
+        [Key]
         public int Id { get; set; }
 
         [StringLength(255, ErrorMessage = "Invalid UnitName length. " +

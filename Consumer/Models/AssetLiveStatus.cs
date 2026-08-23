@@ -10,6 +10,7 @@ namespace Consumer.Models
 {
     public class AssetLiveStatus
     {
+        [Key]
         public int AssetId { get; set; }
 
         [StringLength(255)]

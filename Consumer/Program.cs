@@ -1,5 +1,6 @@
 ﻿using Consumer.Data;
 using Consumer.Models;
+using Consumer.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -28,6 +29,11 @@ class Program
         serviceCollection.AddDbContext<AppDbContext>(options =>
         options.UseMySql(sqlConnectionString, ServerVersion.AutoDetect(sqlConnectionString)));
 
+        serviceCollection.AddScoped<LoadToDbService>();
+        serviceCollection.AddSingleton<IronGridConsumer>();
+        serviceCollection.AddScoped<Orchestrator>();
 
+        var provider = serviceCollection.BuildServiceProvider();
+        await provider.GetRequiredService<Orchestrator>().Play();
     }
 }

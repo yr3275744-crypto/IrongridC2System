@@ -14,19 +14,10 @@ namespace IrongridApi.Controllers
             StatusRepository = statusRepository;
         }
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<AssetWithStatusDto>>> GetAll(
-            [FromQuery] string? processedStatus)
+        public async Task<ActionResult<IEnumerable<AssetWithStatusDto>>> GetAll()
         {
-            if (processedStatus == null)
-            {
                 var result = await StatusRepository.GetAllAsync();
                 return Ok(result);
-            }
-            else
-            {
-                var result = await StatusRepository.GetByProcessedStatus(processedStatus);
-                return Ok(result);
-            }
         }
         [HttpGet("{id}")]
         public async Task<ActionResult<AssetWithStatusDto>> GetByIdAsync(int id)
@@ -38,12 +29,12 @@ namespace IrongridApi.Controllers
             }
             return Ok(result);
         }
-        ////[HttpGet(Name = $"api/assets-status{QueryString}")]
-        //public async Task<ActionResult<IEnumerable<GetAssetDto>>> GetByProcessedStatus(
-        //    [FromQuery] string processedStatus)
-        //{
-        //    var result = await StatusRepository.GetByProcessedStatus(processedStatus);
-        //    return Ok(result);
-        //}
+        [HttpGet("status")]
+        public async Task<ActionResult<IEnumerable<GetAssetDto>>> GetByProcessedStatus(
+            [FromQuery] string processedStatus)
+        {
+            var result = await StatusRepository.GetByProcessedStatus(processedStatus);
+            return Ok(result);
+        }
     }
 }

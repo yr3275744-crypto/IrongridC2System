@@ -20,5 +20,21 @@ namespace IrongridApi.Controllers
             var result = await ReportsService.CriticalAssets();
             return Ok(result);
         }
+        [HttpGet("unit/{unitId}/assets")]
+        public async Task<ActionResult<IEnumerable<AssetsByUnitDto>>> GetAssetsOfUnit(int unitId)
+        {
+            var result = await ReportsService.AssetsByUnits(unitId);
+            if (result == null)
+            {
+                return NotFound();
+            }
+            return Ok(result);
+        }
+        [HttpGet("summary-by-unit")]
+        public async Task<ActionResult<IEnumerable<SummaryByUnitDto>>> SummaryByUnit()
+        {
+            var result = await ReportsService.SummaryByUnit();
+            return Ok(result);
+        }
     }
 }

@@ -2,6 +2,9 @@
 using IrongridApi.Models;
 using IrongridApi.Models.DTOs;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection;
+using System.Text;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace IrongridApi.Repositories
 {
@@ -33,6 +36,10 @@ namespace IrongridApi.Repositories
         }
         public async Task<AssetWithStatusDto?> GetByIdAsync(int id)
         {
+            // I was debating what to do when there is no snapshot of a tool that already exists in the system.
+            // Should I consider it unverified? Should I set it to a warning?
+            // In the end, in order not to harm the consistency and reliability of the data,
+            // and to reflect the snapshot in the database, I decided to set "unknown" and "null".
             var result = await DbContext.Assets
                 .Where(a => a.Id == id)
                 .Select(a => new AssetWithStatusDto

@@ -17,6 +17,6 @@ namespace Consumer.Data
         }
         public DbSet<Unit> Units { get; set; }
         public DbSet<Asset> Assets { get; set; }
-        public DbSet<AssetLiveStatus> AssetLiveStatuses { get; set; }
+        public DbSet<AssetLiveStatus> AssetLiveStatus { get; set; }
     }
 }

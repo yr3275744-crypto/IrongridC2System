@@ -34,6 +34,13 @@ class Program
         serviceCollection.AddScoped<Orchestrator>();
 
         var provider = serviceCollection.BuildServiceProvider();
-        await provider.GetRequiredService<Orchestrator>().Play();
+        try
+        {
+            await provider.GetRequiredService<Orchestrator>().Play();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Somthing get wrong. reason:{ex.Message}");
+        }
     }
 }

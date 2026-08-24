@@ -9,11 +9,11 @@ namespace Consumer.Models.Readings
 {
     public class AssetReding
     {
-        public int assetId { get; set; }
+        public int AssetId { get; set; }
 
         [StringLength(255)]
         public string AssetType { get; set; } = string.Empty;
-        public string rawValue { get; set; } = string.Empty;
-        public DateTime timestamp { get; set; }
+        public string RawValue { get; set; } = string.Empty;
+        public DateTime Timestamp { get; set; }
     }
 }

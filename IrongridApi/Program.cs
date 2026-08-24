@@ -1,4 +1,6 @@
 using IrongridApi.Data;
+using IrongridApi.Repositories;
+using IrongridApi.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,6 +18,11 @@ var connectionString =
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+
+builder.Services.AddScoped<AssetsRepository>();
+builder.Services.AddScoped<AssetsStatusRepository>();
+builder.Services.AddScoped<UnitsRepository>();
+builder.Services.AddScoped<OperationsReportsService>();
 
 var app = builder.Build();
 

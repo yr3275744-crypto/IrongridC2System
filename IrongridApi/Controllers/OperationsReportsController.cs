@@ -1,6 +1,8 @@
-﻿namespace IrongridApi.Controllers
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace IrongridApi.Controllers
 {
-    public class OperationsReportsController
+    public class OperationsReportsController : ControllerBase
     {
     }
 }

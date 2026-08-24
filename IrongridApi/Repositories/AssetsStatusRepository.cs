@@ -49,16 +49,20 @@ namespace IrongridApi.Repositories
                 .FirstOrDefaultAsync();
             return result;
         }
-        public async Task<IEnumerable<GetAssetDto>> GetByProcessedStatus(string processedStatus)
+        public async Task<IEnumerable<AssetWithStatusDto>> GetByProcessedStatus(string processedStatus)
         {
             var result = await DbContext.AssetLiveStatus
                 .Where(a => a.ProcessedStatus == processedStatus)
-                .Select(a => new GetAssetDto
+                .Select(a => new AssetWithStatusDto
                 {
                     Id = a.AssetId,
                     UnitId = a.Asset.UnitId,
                     AssetSerial = a.Asset.AssetSerial,
-                    AssetType = a.AssetType
+                    AssetType = a.Asset.AssetType,
+                    RawValue = a.RawValue,
+                    ProcessedStatus = a.ProcessedStatus,
+                    IsVerified = a.IsVerified,
+                    LastUpdate = a.LastUpdate
                 })
                 .ToListAsync();
             return result;

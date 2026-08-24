@@ -1,18 +1,17 @@
 ﻿using IrongridApi.Data;
 using IrongridApi.Models;
 using IrongridApi.Models.DTOs;
+using Microsoft.AspNetCore.Mvc;
 
 namespace IrongridApi.Repositories
 {
     public class AssetsRepository
     {
         public AppDbContext DbContext { get; set; }
-        public UnitsRepository UnitsRepository { get; set; }
         public AssetsRepository(AppDbContext dbContext,
             UnitsRepository unitsRepository)
         {
             DbContext = dbContext;
-            UnitsRepository = unitsRepository;
         }
         public async Task<Asset?> GetByIdAsync(int id)
         {

@@ -12,7 +12,8 @@ namespace IrongridApi.Controllers
         public AssetsRepository AssetsRepository { get; set; }
         public UnitsRepository UnitsRepository { get; set; }
         public assetsController(AssetsRepository assetsRepository,
-            UnitsRepository unitsRepository)
+            UnitsRepository unitsRepository,
+            AssetsStatusRepository assetsStatusRepository)
         {
             AssetsRepository = assetsRepository;
             UnitsRepository = unitsRepository;

@@ -1,0 +1,6 @@
+@IrongridApi_HostAddress = http://localhost:5028
+
+GET {{IrongridApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
